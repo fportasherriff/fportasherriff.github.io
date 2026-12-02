@@ -150,6 +150,14 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.35em);animation:wIn .
 .pv.ba2 .wa img{width:100%;height:100%;object-fit:cover;object-position:top left}
 .pv.ba2 .arw{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);display:grid;place-items:center;margin-top:20px}
 .pv.ba2 .arw svg{width:14px;height:14px}
+/* desk + phone side by side (rentals use case): both screens whole, nothing overlapping */
+.pv.dm{align-items:center;justify-content:center;gap:4%;padding:0 5%}
+.pv.dm .bw{width:68%;flex:none;transition:transform .9s var(--ease)}
+.pv.dm .bw-bar{height:20px}.pv.dm .bw-bar i{width:6px;height:6px}
+.pv.dm .phone{width:24%;max-width:150px;flex:none;padding:4px;border-radius:22px;transition:transform .9s var(--ease)}
+.pv.dm .scr{border-radius:18px}
+.c-head:hover .pv.dm .bw{transform:translateY(-6px)}.c-head:hover .pv.dm .phone{transform:translateY(-12px)}
+@media (max-width:860px){.pv.dm{height:auto;padding:22px 6%}}
 
 .c-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
 .card.open .c-body{grid-template-rows:1fr}
@@ -913,36 +921,30 @@ html[data-lang="es"] .vlang{display:none}
         </div></div></div>
       </article>
 
-      <!-- Rental administration (prospect, not named: demo data, screens cropped without the company name) -->
+      <!-- Rental administration: a USE CASE, not a client (the app belongs to a prospect that has not bought: no name,
+           no testimonial). 161 = tax and service checks per two-month period, one per service of each unit, from the app. -->
       <article class="card rv" id="rentals">
         <button class="c-head" aria-expanded="false" aria-controls="b-ren">
           <div>
-            <span class="c-tag pr"><i></i><span class="en">Management app · prototype shown before the proposal</span><span class="es">App de gestión · prototipo mostrado antes de la propuesta</span></span>
-            <h3><span class="en">A rental administration ran each month on a workbook of 83 sheets and one WhatsApp chat per tenant. In the app, the month builds itself on the 25th.</span><span class="es">Una administración de alquileres armaba cada mes con un libro de 83 hojas y un chat de WhatsApp por inquilino. En la app, el mes se arma solo el 25.</span></h3>
-            <p><span class="en">Collections, receipts to tenants, statements to owners, rent adjustments and the bimonthly tax check. The prototype runs on their own spreadsheets, loaded with every name replaced.</span><span class="es">Cobranza, recibos a inquilinos, liquidaciones a propietarios, ajustes de alquiler y el control de impuestos cada dos meses. El prototipo corre sobre sus propias planillas, cargadas con todos los nombres reemplazados.</span></p>
-            <div class="c-keys"><span><b>83</b><span class="en">sheets, one per property</span><span class="es">hojas, una por propiedad</span></span><span><b>850</b><span class="en">browser tabs open for the tax check, in their words</span><span class="es">pestañas abiertas para controlar impuestos, en sus palabras</span></span><span><b>3 h</b><span class="en">a day on the admin work, by her own account</span><span class="es">por día de trabajo administrativo, según ella</span></span></div>
+            <span class="c-tag pr"><i></i><span class="en">Use case · management app</span><span class="es">Caso de uso · app de gestión</span></span>
+            <h3><span class="en">Use case: a rental administration collects rent chat by chat and checks taxes portal by portal. In the app, the month builds itself on the 25th.</span><span class="es">Caso de uso: una administración de alquileres cobra chat por chat y controla impuestos portal por portal. En la app, el mes se arma solo el 25.</span></h3>
+            <p><span class="en">Collections, receipts to tenants, statements to owners, rent adjustments and the tax check every two months, on example data.</span><span class="es">Cobranza, recibos a inquilinos, liquidaciones a propietarios, ajustes de alquiler y el control de impuestos cada dos meses, con datos de ejemplo.</span></p>
+            <div class="c-keys"><span><b>161</b><span class="en">tax and service checks every two months, each on its own website</span><span class="es">consultas de impuestos y servicios por bimestre, cada una en su portal</span></span><span><b>38</b><span class="en">units, the month built on the 25th</span><span class="es">unidades, el mes armado el 25</span></span><span><b>126</b><span class="en">receipts and statements in a month, issued on their own</span><span class="es">recibos y liquidaciones en un mes, emitidos solos</span></span></div>
             <span class="c-more"><span class="pm"></span><span class="c-o"><span class="en">See the case</span><span class="es">Ver el caso</span></span><span class="c-x"><span class="en">Close</span><span class="es">Cerrar</span></span></span>
           </div>
-          <div class="pv ba2 vb" aria-hidden="true">
-            <figure><figcaption><span class="en">Before</span><span class="es">Antes</span></figcaption>
-              <div class="tools">
-                <span><i class="t-xl"></i><span class="en">A sheet per property</span><span class="es">Una hoja por propiedad</span></span>
-                <span><i class="t-wa"></i><span class="en">The monthly amount, chat by chat</span><span class="es">El monto del mes, chat por chat</span></span>
-                <span><i class="t-pa"></i><span class="en">Adjustments worked out by hand</span><span class="es">Ajustes calculados a mano</span></span>
-                <span><i class="t-ca"></i><span class="en">A website per tax and service</span><span class="es">Una página por impuesto y servicio</span></span>
-              </div>
-            </figure>
-            <span class="arw"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            <figure><figcaption><span class="en">After</span><span class="es">Después</span></figcaption><div class="wa"><img src="assets/c5340029c337.jpg" alt=""></div></figure>
+          <div class="pv dm" aria-hidden="true">
+            <div class="bw"><div class="bw-bar"><i></i><i></i><i></i><b></b></div><img src="assets/8938ed5b4c8e.jpg" alt=""></div>
+            <div class="phone"><div class="scr fix"><img src="assets/c4aeb5007703.jpg" alt=""></div></div>
           </div>
         </button>
-        <div class="c-body" id="b-ren" role="region" data-aria-en="Rental administration case" data-aria-es="Caso de la administración de alquileres"><div class="inner"><div class="c-in">
+        <div class="c-body" id="b-ren" role="region" data-aria-en="Rental administration use case" data-aria-es="Caso de uso de administración de alquileres"><div class="inner"><div class="c-in">
+<!--REN_VIDEO-->
           <div class="fx">
             <div class="fb">
-              <span class="lbl"><span class="en">Before · from the first call</span><span class="es">Antes · de la primera llamada</span></span>
-              <div class="big one"><div><b>850</b><span><span class="en">tabs open to check taxes and services every two months, one website per service and per unit</span><span class="es">pestañas abiertas para controlar impuestos y servicios cada dos meses, una página por servicio y por unidad</span></span></div></div>
+              <span class="lbl"><span class="en">Before · without the app</span><span class="es">Antes · sin la app</span></span>
+              <div class="big one"><div><b>161</b><span><span class="en">checks every two months: one per tax or service of each unit, each on its own website</span><span class="es">consultas cada dos meses: una por impuesto o servicio de cada unidad, cada una en su portal</span></span></div></div>
               <ul>
-                <li><span class="en">A workbook with one sheet per property, up to 10 contracts stacked and more than 1,100 rows in a single sheet</span><span class="es">Un libro con una hoja por propiedad, hasta 10 contratos apilados y más de 1.100 filas en una sola hoja</span></li>
+                <li><span class="en">A spreadsheet per property, with every contract stacked inside</span><span class="es">Una planilla por propiedad, con todos sus contratos apilados</span></li>
                 <li><span class="en">Every month, what each tenant pays and to which account, sent chat by chat</span><span class="es">Cada mes, lo que paga cada inquilino y a qué cuenta, mandado chat por chat</span></li>
                 <li><span class="en">Rent adjustments and due dates worked out by hand</span><span class="es">Los ajustes de alquiler y los vencimientos, calculados a mano</span></li>
                 <li><span class="en">Receipts and owner statements written one by one</span><span class="es">Recibos y liquidaciones escritos uno por uno</span></li>
@@ -953,21 +955,21 @@ html[data-lang="es"] .vlang{display:none}
               <div class="fsx">
                 <ol class="fst">
                   <li><button><span class="n">1</span><span><span class="en">On the 25th it builds next month: one row per unit, with the rent and the adjustments already applied</span><span class="es">El 25 arma el mes que viene: una fila por unidad, con el alquiler y los ajustes ya aplicados</span></span><span class="bar2"><i></i></span></button></li>
-                  <li><button><span class="n">2</span><span><span class="en">Each payment is checked against its proof of transfer before it counts</span><span class="es">Cada cobro se coteja con su comprobante antes de contar</span></span><span class="bar2"><i></i></span></button></li>
+                  <li><button><span class="n">2</span><span><span class="en">Tenants are told by WhatsApp, and each proof of transfer is checked before it counts</span><span class="es">Se avisa a cada inquilino por WhatsApp, y cada comprobante se coteja antes de contar</span></span><span class="bar2"><i></i></span></button></li>
                   <li><button><span class="n">3</span><span><span class="en">Marking it collected issues the tenant's receipt and the owner's statement, ready to send</span><span class="es">Marcarlo cobrado emite el recibo al inquilino y la liquidación al propietario, listos para mandar</span></span><span class="bar2"><i></i></span></button></li>
                   <li><button><span class="n">4</span><span><span class="en">Taxes and services become one list per two-month period, ticked unit by unit</span><span class="es">Los impuestos y servicios pasan a ser una lista por bimestre, que se tilda unidad por unidad</span></span><span class="bar2"><i></i></span></button></li>
                 </ol>
                 <div class="fview">
-                  <figure><div class="bw"><div class="bw-bar"><i></i><i></i><i></i><b></b></div><img src="assets/c5340029c337.jpg" data-alt-en="The month: every unit, the step it is in and what is still to collect" data-alt-es="El mes: cada unidad, en qué paso está y cuánto falta cobrar" alt="" loading="lazy"></div><figcaption class="shotcap"><span class="en">The month, built on the 25th by the app.</span><span class="es">El mes, armado el 25 por la app.</span></figcaption></figure>
-                  <figure><div class="bw"><div class="bw-bar"><i></i><i></i><i></i><b></b></div><img src="assets/8e71ea74361c.jpg" data-alt-en="Collections: what has to come in, with the proof of transfer in view" data-alt-es="Cobros: lo que tiene que entrar, con el comprobante a la vista" alt="" loading="lazy"></div><figcaption class="shotcap"><span class="en">What has to come in, with the proof in view.</span><span class="es">Lo que tiene que entrar, con el comprobante a la vista.</span></figcaption></figure>
-                  <figure><div class="bw"><div class="bw-bar"><i></i><i></i><i></i><b></b></div><img src="assets/de34c1c9dc4c.jpg" data-alt-en="Receipts and owner statements, numbered, ready to send" data-alt-es="Recibos y liquidaciones, numerados, listos para mandar" alt="" loading="lazy"></div><figcaption class="shotcap"><span class="en">Receipts and statements come out on their own.</span><span class="es">Recibos y liquidaciones salen solos.</span></figcaption></figure>
-                  <figure><div class="bw"><div class="bw-bar"><i></i><i></i><i></i><b></b></div><img src="assets/7de8f5b862b6.jpg" data-alt-en="Tax control: each service, per two-month period" data-alt-es="Control de impuestos: cada servicio, por bimestre" alt="" loading="lazy"></div><figcaption class="shotcap"><span class="en">One list per period instead of 850 tabs.</span><span class="es">Una lista por bimestre en vez de 850 pestañas.</span></figcaption></figure>
+                  <figure><div class="bw"><div class="bw-bar"><i></i><i></i><i></i><b></b></div><img src="assets/4e9b8883fe62.jpg" data-alt-en="The month: every unit, the step it is in and what is still to collect" data-alt-es="El mes: cada unidad, en qué paso está y cuánto falta cobrar" alt="" loading="lazy"></div><figcaption class="shotcap"><span class="en">The month, built on the 25th by the app.</span><span class="es">El mes, armado el 25 por la app.</span></figcaption></figure>
+                  <figure><div class="bw"><div class="bw-bar"><i></i><i></i><i></i><b></b></div><img src="assets/1f385804f348.jpg" data-alt-en="Collections: what has to come in, with the proof of transfer in view" data-alt-es="Cobros: lo que tiene que entrar, con el comprobante a la vista" alt="" loading="lazy"></div><figcaption class="shotcap"><span class="en">What has to come in, with the proof in view.</span><span class="es">Lo que tiene que entrar, con el comprobante a la vista.</span></figcaption></figure>
+                  <figure><div class="bw"><div class="bw-bar"><i></i><i></i><i></i><b></b></div><img src="assets/c59c9ab4aafc.jpg" data-alt-en="Receipts and owner statements, numbered, ready to send" data-alt-es="Recibos y liquidaciones, numerados, listos para mandar" alt="" loading="lazy"></div><figcaption class="shotcap"><span class="en">Receipts and statements come out on their own.</span><span class="es">Recibos y liquidaciones salen solos.</span></figcaption></figure>
+                  <figure><div class="bw"><div class="bw-bar"><i></i><i></i><i></i><b></b></div><img src="assets/d281777a55db.jpg" data-alt-en="Tax control: each service, per two-month period" data-alt-es="Control de impuestos: cada servicio, por bimestre" alt="" loading="lazy"></div><figcaption class="shotcap"><span class="en">One list per period instead of 161 separate checks.</span><span class="es">Una lista por bimestre en vez de 161 consultas sueltas.</span></figcaption></figure>
                 </div>
               </div>
               <p class="goal"><i><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="2"/></svg></i><span class="en">Around it: the calendar, contracts, problems with each unit and their suppliers, and an assistant inside the app (in the Support section below).</span><span class="es">Alrededor: el calendario, los contratos, los problemas de cada unidad con sus proveedores y un asistente adentro de la app (en la sección de Soporte, más abajo).</span></p>
             </div>
           </div>
-          <p class="hint" style="margin-top:18px"><span class="en">Not in use yet, so there are no usage numbers. Screens with example data; the company's name is cropped out, and its walkthrough video stays private because it shows it.</span><span class="es">Todavía no está en uso, así que no hay números de uso. Pantallas con datos de ejemplo; el nombre de la empresa está recortado, y su video del recorrido queda privado porque lo muestra.</span></p>
+          <p class="hint" style="margin-top:18px"><span class="en">A use case on example data, not a client: no usage numbers and no testimonial. The company name at the top of the app is covered.</span><span class="es">Un caso de uso con datos de ejemplo, no un cliente: sin números de uso ni testimonio. El nombre de la empresa, arriba en la app, está tapado.</span></p>
         </div></div></div>
       </article>
 
@@ -1077,11 +1079,11 @@ html[data-lang="es"] .vlang{display:none}
         <span class="lbl"><span class="en">Before the ticket</span><span class="es">Antes del ticket</span></span>
         <h3><span class="en">A request starts by asking the app.</span><span class="es">Un pedido empieza preguntándole a la app.</span></h3>
         <p><span class="en">The app has an assistant inside. It reads the app's current code before answering: if the app already does it, it replies with the steps; if it doesn't, it drafts the ticket from the conversation, and it lands on the support board below.</span><span class="es">La app tiene un asistente adentro. Lee el código vigente de la app antes de contestar: si la app ya lo hace, responde con los pasos; si no, arma el ticket con lo que se habló, y cae en el tablero de soporte de abajo.</span></p>
-        <p class="mut"><span class="en">Shown in the rental administration app, with example data.</span><span class="es">Se ve en la app de la administración de alquileres, con datos de ejemplo.</span></p>
+        <p class="mut"><span class="en">Shown in the rental administration use case, with example data.</span><span class="es">Se ve en el caso de uso de administración de alquileres, con datos de ejemplo.</span></p>
       </div>
       <figure class="vslot ak" id="vs-ask"><span class="vlang"><span class="en">In Spanish · no voice-over</span><span class="es">En español</span></span>
-        <video id="vask" src="bildito.mp4" poster="assets/a49df18bbd08.jpg" muted playsinline controls preload="none" data-aria-en="Video: a question to the in-app assistant, its answer with steps, the ticket it drafts and the reply on the support board, in 20 seconds" data-aria-es="Video: una pregunta al asistente de la app, su respuesta con pasos, el ticket que arma y la respuesta en el tablero de soporte, en 20 segundos"></video>
-        <figcaption class="vpost"><span class="vcard"><span class="vplay" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.8v12.4L13.6 8z"/></svg></span><span><b><span class="en">From a question to a ticket, in 20 seconds</span><span class="es">De una pregunta a un ticket, en 20 segundos</span></b><small><span class="en">The assistant answers, then files what is missing</span><span class="es">El asistente responde, y carga lo que falta</span></small></span></span></figcaption>
+        <video id="vask" src="bildito.mp4" poster="assets/7a9095d5abb9.jpg" muted playsinline controls preload="none" data-aria-en="Video: a question to the in-app assistant, its answer with steps, the ticket it drafts and the reply on the support board, in about half a minute" data-aria-es="Video: una pregunta al asistente de la app, su respuesta con pasos, el ticket que arma y la respuesta en el tablero de soporte, en medio minuto"></video>
+        <figcaption class="vpost"><span class="vcard"><span class="vplay" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.8v12.4L13.6 8z"/></svg></span><span><b><span class="en">From a question to a ticket, in about half a minute</span><span class="es">De una pregunta a un ticket, en medio minuto</span></b><small><span class="en">The assistant answers, then files what is missing</span><span class="es">El asistente responde, y carga lo que falta</span></small></span></span></figcaption>
       </figure>
     </div>
 
@@ -1215,7 +1217,7 @@ html[data-lang="es"] .vlang{display:none}
 
   /* language */
   var btns=document.querySelectorAll('.lng button');
-  [['vsys','vslot'],['vask','vs-ask'],['vproto','vslotp'],['vgolt','vs-golt'],['vfit','vs-fit'],['vven','vs-ven']].forEach(function(ids){var v=document.getElementById(ids[0]),f=document.getElementById(ids[1]);if(!v)return;
+  [['vsys','vslot'],['vask','vs-ask'],['vproto','vslotp'],['vgolt','vs-golt'],['vfit','vs-fit'],['vven','vs-ven'],['vren','vs-ren']].forEach(function(ids){var v=document.getElementById(ids[0]),f=document.getElementById(ids[1]);if(!v)return;
     v.addEventListener('playing',function(){f.classList.add('playing')});
     if(RM){v.controls=true;return}
     new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35}).observe(v);
